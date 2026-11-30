@@ -1,9 +1,23 @@
 {
   "schema_version": 2,
-  "last_run": "2026-11-23",
+  "last_run": "2026-11-30",
   "source_note": "Entries below come from an Instrumentl opportunity-match export supplied by the org on 2026-08-19, which supersedes the earlier web-search results. Deadlines and amounts are as listed in that export. Where a deadline had no year, it was read as 2026 (today is 2026-08-19). Eligibility fit is this system's assessment, not the funder's \u2014 confirm against each NOFO before investing writing time.",
   "correction": "The 2026-08-19 web-search run recorded HFNJ Standard Grants as closing 2026-08-28. The export shows 2026-11-19. The Aug 28 date was an unverified search snippet and is wrong.",
   "tier_1_act_now": [
+    {
+      "title": "Standard Grants (Feb 2027 cycle)",
+      "funder": "The Healthcare Foundation of New Jersey",
+      "grant_type": "private_foundation",
+      "amount": "$35,000+",
+      "deadline": "2027-02-10",
+      "fit": "strongest_fully_mapped",
+      "first_seen": "2026-11-30",
+      "summary": "The November cycle expired and took the Feb 10 date off the calendar with it. Re-entered as a live item, because this is the best-understood opportunity in the pipeline and the one most likely to slip for want of appearing on a list.",
+      "everything_already_established": "Eligibility confirmed by examining HFNJ's actual 2026 grantees - overwhelmingly secular community nonprofits, including Northwest Essex Community Healthcare Network at $300k for behavioral health. Scope confirmed: HFNJ funds behavioral health, workforce training, public health and prevention. Funder is active: ~$5M across three quarters of 2026. Application materials known: text, logic model, budget, plus the 501(c)(3) letter.",
+      "two_things_to_remember": "1. TWO-STEP: an Initial Request for Funding Form must go in first - HFNJ releases the full application only to organizations it invites forward. Start that well before 2027-02-10. 2. Sustainability plans weigh critically in review, and indirect costs are NOT automatically funded here (unlike the federal 10% de minimis posture).",
+      "funding_starts": "July 2027",
+      "status": "open"
+    },
     {
       "title": "Core Operating Support grants",
       "funder": "The Healthcare Foundation of New Jersey",
@@ -313,6 +327,17 @@
       "why_it_matters": "Eligibility requires nonprofits to apply IN PARTNERSHIP with the relevant criminal or juvenile justice agency. That is not a barrier here - it is the org's existing advantage, given the NJ recovery court and IDRC relationships, and it independently supports the partner-led strategy already recommended for the Second Chance Act tracks.",
       "verify_before_acting": "Only FY23 and FY25 cycles surfaced. Check bja.ojp.gov for a current solicitation.",
       "url": "https://bja.ojp.gov/news/funding-available-improving-adult-and-youth-crisis-stabilization-and-community-reentry-program"
+    },
+    {
+      "title": "Reentry Supportive Services grants",
+      "funder": "NJ Department of Corrections",
+      "grant_type": "state_regional",
+      "deadline": "no_open_cycle_last_seen_2025-05",
+      "first_seen": "2026-11-30",
+      "status": "watch",
+      "summary": "NJDOC solicits proposals from NONPROFIT community-based organizations for reentry supportive services. Most recent cycle closed May 2025.",
+      "why_it_matters": "This is distinct from NJLEAD, which routes through municipalities hiring reentry coordinators and left the org as a possible subcontractor. Here nonprofits apply directly, and reentry supportive services is the org's own service line. If it recurs, it is a better-shaped federal-or-state reentry opportunity than anything that expired in September.",
+      "action": "Watch nj.gov/corrections grants page for the next cycle."
     }
   ],
   "open_verification_flags": [
@@ -642,5 +667,17 @@
     "finding": "Tested whether funder pages can be fetched now that a web-fetch capability exists. They cannot: hfnj.org and www.nj.gov both fail at DNS resolution because they are outside this environment's allowed network domains. The failures are permanent for this session, not transient.",
     "why_it_matters": "This is the single constraint that shaped the whole project. Across three months, search established eligibility facts reliably and dates unreliably, and every near-term recommendation ultimately turned on a page that could not be opened. It cost the SNAP STEPS LOI (the 50/50 question was never settled), produced a wrong HFNJ date in August, a three-week error on Champions in Action, and left NJ Preventive Health's eligibility undetermined until it expired.",
     "the_fix_is_small": "Allowing two hosts - hfnj.org and www.nj.gov - would unblock HFNJ's guidelines and deadlines plus every county opioid abatement report, which together cover the two funding streams this project concluded are the best fit. That change needs the account owner's approval; it has not been requested, because the project's status is now in question (see below)."
-  }
+  },
+  "monitoring_sources": [
+    {
+      "url": "https://www.nj.gov/corrections/pages/grants.html",
+      "why": "NJDOC reentry grant notices - nonprofits apply directly.",
+      "found": "2026-11-30"
+    },
+    {
+      "url": "NJ Grants Management System (NJ Grants) and healthapps.nj.gov/noticeofgrant",
+      "why": "The state's central grant notice systems. NJDOH applications run through SAGE. Worth checking alongside nj.gov/opioidfunds for notices posted after November 2026.",
+      "found": "2026-11-30"
+    }
+  ]
 }
