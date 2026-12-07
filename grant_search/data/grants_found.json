@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "last_run": "2026-11-30",
+  "last_run": "2026-12-07",
   "source_note": "Entries below come from an Instrumentl opportunity-match export supplied by the org on 2026-08-19, which supersedes the earlier web-search results. Deadlines and amounts are as listed in that export. Where a deadline had no year, it was read as 2026 (today is 2026-08-19). Eligibility fit is this system's assessment, not the funder's \u2014 confirm against each NOFO before investing writing time.",
   "correction": "The 2026-08-19 web-search run recorded HFNJ Standard Grants as closing 2026-08-28. The export shows 2026-11-19. The Aug 28 date was an unverified search snippet and is wrong.",
   "tier_1_act_now": [
@@ -56,7 +56,11 @@
       "first_seen": "2026-10-12",
       "summary": "A micro-grant program restricted to 501(c)(3) nonprofits, funded by Somerset County's opioid settlement share - at least $450,000 every year for 18 years. Application is a statement of interest, project objectives, a budget, and proof of tax-exempt status.",
       "why_this_is_the_best_structural_fit_in_the_pipeline": "It inverts every problem that sank the September items. Applicant pool is one county, not a nation. Award size matches a $300k organization instead of tripling its budget. The application is pages, not a federal package. Eligibility is 501(c)(3) nonprofits - no category question, no government-only clause, no treatment-provider ambiguity. And it recurs annually for 18 years, so a missed cycle is a delay rather than a loss. Somerset is a priority county.",
-      "action": "Contact Somerset County Human Services for the next cycle's timing and guidelines."
+      "action": "Contact Somerset County Human Services for the next cycle's timing and guidelines.",
+      "program_name": "Community Solutions small-grant / micro-grant program",
+      "award_detail": "$5,000 flat awards; a recent round went to 10 local nonprofits. Smaller than the $5k-$15k previously estimated here - correct the expectation.",
+      "the_decisive_detail": "Somerset describes these micro-grants as intended for SMALLER, GRASSROOTS NONPROFITS THAT MAY LACK THE CAPACITY TO TAKE PART IN TRADITIONAL RFP PROCESSES. That is this organization's situation stated by the funder itself. Nine opportunities in this pipeline expired partly because a full application could not be assembled; Somerset built this program for organizations in exactly that position. It is the clearest fit found in four months, and the modest award size is the point rather than a drawback.",
+      "cycle_status_2026_12_07": "No 2027 cycle posted yet. Only a small number are awarded annually."
     },
     {
       "title": "Opioid Settlement Funds (OSF) - annual RFA",
@@ -68,7 +72,8 @@
       "first_seen": "2026-10-12",
       "summary": "Union County holds roughly $17.7 million in opioid settlement funds over 18 years, administered by its Office on Behavioral Health and Substance Misuse with an Opioid Task Force recommending allocations. RFA 2026-059 sought recovery support, treatment, early intervention and harm reduction - and closed 2026-03-18, so cycles appear to run in late winter.",
       "why_it_fits": "Recovery support and early intervention are the org's core work, Union is a priority county, and roughly $980,000 a year flowing locally for eighteen years makes this a durable relationship rather than a one-off application.",
-      "action": "Watch ucnj.org/dhs/obhsm/opioid-settlement-funds-osf/ and contact OBHSM before the next RFA."
+      "action": "Watch ucnj.org/dhs/obhsm/opioid-settlement-funds-osf/ and contact OBHSM before the next RFA.",
+      "cycle_status_2026_12_07": "No 2027 RFA posted yet. Last cycle closed 2026-03-18, so a posting in January or February is likely. Worth a direct check with OBHSM rather than waiting for it to appear in search."
     },
     {
       "title": "Opioid Settlement Funds - CY2026 priorities (cycle timing to confirm)",
@@ -227,25 +232,9 @@
       "amount": "Unspecified",
       "deadline": "2027-05-22",
       "fit": "moderate"
-    },
-    {
-      "title": "Citizens Philanthropic Foundation Grant: Financial Empowerment",
-      "funder": "Citizens Philanthropic Foundation",
-      "grant_type": "private_foundation",
-      "amount": "Unspecified",
-      "deadline": "2026-12-01",
-      "deadline_type": "pre-proposal",
-      "fit": "moderate"
     }
   ],
   "tier_3_possible_needs_research": [
-    {
-      "title": "Omnibus Eviction and Homelessness Prevention (OEHP)",
-      "funder": "NJ Department of Community Affairs",
-      "amount": "Unspecified",
-      "deadline": "2026-12-02",
-      "note": "Housing stability is adjacent to reentry wraparound, and the founder's lived experience with homelessness is relevant framing. A second OEHP RFP shows 2026-12-09."
-    },
     {
       "title": "NJ Chronic Disease Prevention Grant",
       "funder": "NJ Department of Health",
@@ -572,6 +561,27 @@
       "note": "Eligibility was never determined - whether community nonprofits may apply, rather than local health departments, stayed open from the day it entered the pipeline.",
       "status": "EXPIRED 2026-11-17",
       "closed_on": "2026-11-23"
+    },
+    {
+      "title": "Citizens Philanthropic Foundation Grant: Financial Empowerment",
+      "funder": "Citizens Philanthropic Foundation",
+      "grant_type": "private_foundation",
+      "amount": "Unspecified",
+      "deadline": "2026-12-01",
+      "deadline_type": "pre-proposal",
+      "fit": "moderate",
+      "status": "EXPIRED 2026-12-01",
+      "closed_on": "2026-12-07",
+      "note": "Both were recorded as weak fits before expiring; neither is a material loss."
+    },
+    {
+      "title": "Omnibus Eviction and Homelessness Prevention (OEHP)",
+      "funder": "NJ Department of Community Affairs",
+      "amount": "Unspecified",
+      "deadline": "2026-12-02",
+      "note": "Both were recorded as weak fits before expiring; neither is a material loss.",
+      "status": "EXPIRED 2026-12-02",
+      "closed_on": "2026-12-07"
     }
   ],
   "status_2026_09_14": {
