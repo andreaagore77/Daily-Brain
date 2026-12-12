@@ -18,6 +18,7 @@ from datetime import date
 import streamlit as st
 
 from categories import CATEGORIES, DEFAULT_CATEGORY, categorize, split_tasks
+from export import list_page, read_backup
 
 BUILT_IN_ICONS = {"School": "📚", "Business": "💼", "Health & Wellness": "🩺",
                   "Work": "🗂️", "Personal": "🏡"}
@@ -130,6 +131,20 @@ def handle_brain_dump():
     st.session_state.brain_dump = ""  # clear the box for the next list
 
 
+def readable_list():
+    """The list as plain text people can read, print or share."""
+    lines = [f"My Daily Brain list, {date.today():%B} {date.today().day}", ""]
+    for category in all_categories():
+        in_category = [t for t in st.session_state.tasks if t["category"] == category]
+        if not in_category:
+            continue
+        lines.append(f"{icon_for(category)} {category}")
+        for t in in_category:
+            lines.append(f"{'✅' if t['done'] else '⬜️'} {t['task']}")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def handle_new_category():
     """Runs when the person taps 'Add category'."""
     name = st.session_state.new_cat_name.strip()
@@ -234,18 +249,22 @@ with st.expander("Keep these together", key="exp_keep", on_change="rerun"):
 
 with st.expander("Back up or move your list", key="exp_backup", on_change="rerun"):
     st.caption("Your list lives in this browser. Clearing your browser data erases it, "
-               "so download a backup now and then, or use one to move your list to another device.")
+               "so download a copy now and then. The same file opens as a neat checklist "
+               "on any phone or computer, and can bring your list back here or onto another device.")
     st.download_button(
-        "Download a backup",
-        data=json.dumps({k: st.session_state[k] for k in empty_state()}, indent=2),
-        file_name=f"daily-brain-{date.today().isoformat()}.json",
-        mime="application/json",
+        "Download my list",
+        data=list_page({k: st.session_state[k] for k in empty_state()},
+                       all_categories(), icon_for),
+        file_name=f"daily-brain-{date.today().isoformat()}.html",
+        mime="text/html",
         width="stretch",
     )
-    uploaded = st.file_uploader("Restore from a backup", type="json")
+    st.caption("Want it in Notes or a text message? Tap the copy icon below, then paste.")
+    st.code(readable_list(), language=None)
+    uploaded = st.file_uploader("Restore from a downloaded list", type=["html", "json"])
     if uploaded is not None and st.button("Restore it"):
         try:
-            loaded = json.load(uploaded)
+            loaded = read_backup(uploaded.getvalue())
             if isinstance(loaded, list):  # older backups were just a list of tasks
                 loaded = {"tasks": loaded}
             for t in loaded.get("tasks", []):
@@ -257,7 +276,7 @@ with st.expander("Back up or move your list", key="exp_backup", on_change="rerun
             st.session_state.update(state)
             resort_tasks()
             st.rerun()
-        except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
+        except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError, AttributeError):
             st.error("That file doesn't look like a Daily Brain backup.")
 
 st.caption("🔒 Your tasks stay on your device. Nothing is stored on a server.")

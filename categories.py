@@ -57,6 +57,46 @@ FILLER_STARTS = [
     "and", "then", "also", "plus", "okay", "ok", "so", "k", "um", "uh",
 ]
 
+# A list number like "1." or "2)" (not part of a price or time like "$3.50").
+LIST_NUMBER = r"(?<![^\s])\d{1,2}[.)](?=\s)"
+
+# A bullet at the start of a line, like "- milk", "* milk" or "• milk".
+BULLET = r"^[ \t]*[-*•][ \t]+"
+
+# Words that show a line ending in ":" is an intro, not a task.
+HEADER_WORDS = r"\b(tasks?|to-?dos?|to do|list|things|today'?s?|plan)\b"
+
+
+def break_out_list(text):
+    """Put each numbered item on its own line and remove the numbers.
+
+    "1. sweep 2. trash 3. mop" -> "sweep\ntrash\nmop"
+    Only counts as a list if there are at least 2 numbers, or a number
+    starts a line, so "buy 2 apples" is never touched.
+    """
+    starts_a_line = re.search(r"(?m)^[ \t]*\d{1,2}[.)]\s", text)
+    if starts_a_line or len(re.findall(LIST_NUMBER, text)) >= 2:
+        text = re.sub(r"\s*" + LIST_NUMBER + r"\s*", "\n", text)
+    return re.sub(BULLET, "", text, flags=re.MULTILINE)
+
+
+def remove_headers(text):
+    """Drop intro lines like "ok today's tasks for the shop:".
+
+    A line is an intro if it ends with a colon, or if the part before a
+    colon talks about tasks or a list ("my to do list: sweep, mop").
+    "call mom: ask about dinner" is kept as a task.
+    """
+    kept = []
+    for line in text.split("\n"):
+        before, colon, after = line.partition(":")
+        if colon and (not after.strip()
+                      or re.search(HEADER_WORDS, before, re.IGNORECASE)):
+            line = after  # keep only what came after the intro
+        kept.append(line)
+    return "\n".join(kept)
+
+
 # Short titles that end with a period but don't end a sentence.
 ABBREVIATIONS = r"\b(dr|mr|mrs|ms|prof|st|appt)\."
 
@@ -127,13 +167,16 @@ def split_tasks(brain_dump, keep_together=()):
     #    period for now and put it back at the end.
     text = re.sub(ABBREVIATIONS, r"\1ABBRDOT", text, flags=re.IGNORECASE)
 
-    # 3. Split into pieces.
+    # 3. Put numbered items on their own lines, and skip intro lines.
+    text = remove_headers(break_out_list(text))
+
+    # 4. Split into pieces.
     pieces = re.split(r"[\n,;]+|\.(?=\s|$)|\bas well as\b", text,
                       flags=re.IGNORECASE)
     tasks = []
     for piece in pieces:
         for task in split_on_and(piece):
-            # 4. Put the protected phrases back.
+            # 5. Put the protected phrases back.
             for placeholder, phrase in protected.items():
                 task = task.replace(placeholder, phrase)
             task = clean_task(task.replace("ABBRDOT", "."))
