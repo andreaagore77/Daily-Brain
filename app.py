@@ -130,6 +130,20 @@ def handle_brain_dump():
     st.session_state.brain_dump = ""  # clear the box for the next list
 
 
+def readable_list():
+    """The list as plain text people can read, print or share."""
+    lines = [f"My Daily Brain list ({date.today():%B %-d, %Y})", ""]
+    for category in all_categories():
+        in_category = [t for t in st.session_state.tasks if t["category"] == category]
+        if not in_category:
+            continue
+        lines.append(f"{icon_for(category)} {category}")
+        for t in in_category:
+            lines.append(f"  {'[x]' if t['done'] else '[ ]'} {t['task']}")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def handle_new_category():
     """Runs when the person taps 'Add category'."""
     name = st.session_state.new_cat_name.strip()
@@ -236,7 +250,16 @@ with st.expander("Back up or move your list", key="exp_backup", on_change="rerun
     st.caption("Your list lives in this browser. Clearing your browser data erases it, "
                "so download a backup now and then, or use one to move your list to another device.")
     st.download_button(
-        "Download a backup",
+        "Download my list (easy to read)",
+        data=readable_list(),
+        file_name=f"my-list-{date.today().isoformat()}.txt",
+        mime="text/plain",
+        width="stretch",
+    )
+    st.caption("The backup file below looks like code. That's normal: it's made for "
+               "the app to read back in, not for you to read.")
+    st.download_button(
+        "Download a backup (to restore later)",
         data=json.dumps({k: st.session_state[k] for k in empty_state()}, indent=2),
         file_name=f"daily-brain-{date.today().isoformat()}.json",
         mime="application/json",
