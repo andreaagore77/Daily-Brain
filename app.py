@@ -17,7 +17,8 @@ from datetime import date
 
 import streamlit as st
 
-from categories import CATEGORIES, DEFAULT_CATEGORY, categorize, split_tasks
+from categories import (CATEGORIES, DEFAULT_CATEGORY, categorize, learn_from_move,
+                        split_tasks)
 from export import list_page, read_backup
 from suggestions import find_suggestion
 
@@ -52,7 +53,7 @@ browser_storage = st.components.v2.component("daily_brain_storage", js=STORAGE_J
 
 def empty_state():
     return {"tasks": [], "custom_categories": [], "keep_together": [],
-            "dismissed_suggestions": [], "hint_seen": False}
+            "dismissed_suggestions": [], "hint_seen": False, "learned": {}}
 
 
 def load_from_browser():
@@ -102,7 +103,8 @@ def resort_tasks():
     """Re-sort every task the person hasn't moved by hand."""
     for t in st.session_state.tasks:
         if not t.get("moved"):
-            t["category"] = categorize(t["task"], st.session_state.custom_categories)
+            t["category"] = categorize(t["task"], st.session_state.custom_categories,
+                                       st.session_state.learned)
 
 
 def move_task(task_id, menu_key):
@@ -111,6 +113,13 @@ def move_task(task_id, menu_key):
         if t["id"] == task_id:
             t["category"] = st.session_state[menu_key]
             t["moved"] = True  # remember the person chose this, so re-sorting leaves it alone
+            # Learn from it, so similar tasks go to the same place next time.
+            words = learn_from_move(t["task"], t["category"], st.session_state.learned)
+            if words:
+                resort_tasks()
+                quoted = ", ".join(f'"{w}"' for w in sorted(words))
+                st.session_state.message = (f"Got it. Tasks with {quoted} will go to "
+                                            f"{t['category']} from now on.")
 
 
 def delete_task(task_id):
@@ -124,7 +133,8 @@ def handle_brain_dump():
         st.session_state.tasks.append({
             "id": str(uuid.uuid4()),
             "task": text,
-            "category": categorize(text, st.session_state.custom_categories),
+            "category": categorize(text, st.session_state.custom_categories,
+                                   st.session_state.learned),
             "done": False,
             "moved": False,
             "added": date.today().isoformat(),
@@ -289,8 +299,24 @@ with st.expander("Create your own category", key="exp_categories", on_change="re
                 for t in tasks:
                     if t["category"] == c["name"]:
                         t["moved"] = False  # let these be sorted again
+                st.session_state.learned = {
+                    w: cat for w, cat in st.session_state.learned.items() if cat != c["name"]}
                 resort_tasks()
                 st.rerun()
+
+if st.session_state.learned:
+    with st.expander("What Daily Brain has learned from you", key="exp_learned",
+                     on_change="rerun"):
+        st.caption("When you move a task with the ⋯ menu, Daily Brain remembers "
+                   "where words like these belong.")
+        by_cat = {}
+        for word, cat in sorted(st.session_state.learned.items()):
+            by_cat.setdefault(cat, []).append(word)
+        for cat, words in by_cat.items():
+            st.markdown(f"{icon_for(cat)} **{cat}**: {', '.join(words)}")
+        if st.button("Forget all of this"):
+            st.session_state.learned = {}
+            st.rerun()
 
 with st.expander("Keep these together", key="exp_keep", on_change="rerun"):
     st.caption('Things that should never be split into separate tasks, one per line. '

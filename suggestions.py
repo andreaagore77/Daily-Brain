@@ -1,15 +1,16 @@
 """Spots groups of tasks that could use their own category.
 
-Personal is the catch-all: a task lands there when nothing else fits.
-When several Personal tasks share a theme, Daily Brain offers to make a
-new category for them. Everything here is simple rules, no AI service.
+It looks at each person's own list, in every category, so it fits
+whatever they actually write. When several tasks share a theme or a
+word, Daily Brain offers to make a category for them. Suggestions the
+person turns down are remembered and not shown again. Everything here
+is simple rules, no AI service.
 """
 
-import re
+from categories import (BUILT_IN_KEYWORDS, CATEGORIES, DEFAULT_CATEGORY, matches,
+                        task_words)
 
-from categories import CATEGORIES, DEFAULT_CATEGORY, matches
-
-# Common themes people's lists fall into. If 2 or more Personal tasks
+# Common themes people's lists fall into. If 2 or more tasks
 # match one of these, Daily Brain suggests it as a category.
 THEMES = {
     "Errands": {"icon": "🛒", "keywords": [
@@ -31,28 +32,14 @@ THEMES = {
         "birthday", "aunt", "uncle", "cousin"]},
 }
 
-# Words too common to make a good category on their own.
-COMMON_WORDS = set("""
-a an the my our your his her their this that these those some any more
-to for of in on at by with from into about up down out off over and or
-but so then also just too very really need needs get got go going do
-make take put send text call check finish start set new old today
-tomorrow tonight week morning night later soon it its it's i me we us
-you all one two three back things thing stuff
-""".split())
-
-
-def personal_tasks(tasks):
-    return [t for t in tasks if t["category"] == DEFAULT_CATEGORY and not t.get("done")]
-
-
-def word_stem(word):
-    """Very simple plural trimming so "shops" and "shop" count as one."""
-    if len(word) > 4 and word.endswith("es") and word[-3] in "sxz":
-        return word[:-2]
-    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
-        return word[:-1]
-    return word
+def candidate_tasks(tasks, custom_categories):
+    """Tasks that could move: not done, and not already in one of the
+    person's own categories. Tasks moved by hand are left alone, unless
+    they were moved to Personal, the catch-all."""
+    own = {c["name"] for c in custom_categories}
+    return [t for t in tasks
+            if not t.get("done") and t["category"] not in own
+            and (not t.get("moved") or t["category"] == DEFAULT_CATEGORY)]
 
 
 def find_suggestion(tasks, custom_categories=(), dismissed=()):
@@ -61,10 +48,11 @@ def find_suggestion(tasks, custom_categories=(), dismissed=()):
     A suggestion looks like
         {"name": "Home", "icon": "🏠", "keywords": ["sweep", "mop"],
          "task_ids": [...], "tasks": ["Sweep", "Mop the floor"]}
-    It needs at least 2 Personal tasks. Names the person already has, or
+    It needs at least 2 tasks from any category (other than the
+    person's own) that share a theme or a word. Names the person already has, or
     said "No thanks" to, are skipped.
     """
-    pool = personal_tasks(tasks)
+    pool = candidate_tasks(tasks, custom_categories)
     if len(pool) < 2:
         return None
     taken = {c["name"].lower() for c in custom_categories}
@@ -76,20 +64,21 @@ def find_suggestion(tasks, custom_categories=(), dismissed=()):
     for name, theme in THEMES.items():
         if name.lower() in skip:
             continue
-        hits = [t for t in pool if any(matches(t["task"], k) for k in theme["keywords"])]
+        # Only catch-all (Personal) tasks, so a Business "pay invoice"
+        # isn't pulled into Money.
+        hits = [t for t in pool if t["category"] == DEFAULT_CATEGORY and any(matches(t["task"], k) for k in theme["keywords"])]
         if len(hits) >= 2:
             used = [k for k in theme["keywords"] if any(matches(t["task"], k) for t in hits)]
             # Save the whole theme list, so future tasks sort here too.
             options.append((len(hits), name, theme["icon"], theme["keywords"], hits, used))
 
-    # 2. A word several tasks share, like "shop" in
+    # 2. A word several tasks share, in any category, like "shop" in
     #    "sweep the shop" and "restock the shop shelves".
     by_word = {}
     for t in pool:
-        words = {word_stem(w) for w in re.findall(r"[a-z']+", t["task"].lower())}
-        for w in words:
-            if len(w) >= 3 and w not in COMMON_WORDS:
-                by_word.setdefault(w, []).append(t)
+        # Built-in keywords like "report" already sort tasks, so skip them.
+        for w in task_words(t["task"]) - BUILT_IN_KEYWORDS:
+            by_word.setdefault(w, []).append(t)
     for word, hits in by_word.items():
         name = word.title()
         if len(hits) >= 2 and name.lower() not in skip:

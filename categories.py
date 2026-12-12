@@ -33,19 +33,71 @@ def matches(task, keyword):
     return re.search(pattern, task.lower()) is not None
 
 
-def categorize(task, custom_categories=None):
+def categorize(task, custom_categories=None, learned=None):
     """Return the category for one task.
 
     custom_categories is a list like
         [{"name": "Kids", "keywords": ["soccer", "daycare"]}]
-    Custom categories are checked first, so a person's own rules win.
+    learned is what Daily Brain picked up from this person moving tasks,
+    like {"mom": "Personal"} (see learn_from_move below).
+
+    Order: the person's own categories, then what it learned from them,
+    then the built-in keywords. So a person's own habits always win.
     """
-    rules = [(c["name"], c["keywords"]) for c in (custom_categories or [])]
-    rules += list(CATEGORIES.items())
-    for category, keywords in rules:
+    for c in custom_categories or []:
+        if any(matches(task, keyword) for keyword in c["keywords"]):
+            return c["name"]
+    if learned:
+        for word in task_words(task):
+            if word in learned:
+                return learned[word]
+    for category, keywords in CATEGORIES.items():
         if any(matches(task, keyword) for keyword in keywords):
             return category
     return DEFAULT_CATEGORY
+
+
+# Words too common to tell us anything about what a task is.
+COMMON_WORDS = set("""
+a an the my our your his her their this that these those some any more
+to for of in on at by with from into about up down out off over and or
+but so then also just too very really need needs get got go going do
+make take put send text finish start set new old today
+tomorrow tonight week morning night later soon it its it's i me we us
+you all one two three back things thing stuff
+pay buy clean fix book schedule pick drop wash write read watch plan
+look find bring grab sign fill update review reply print try ask tell
+""".split())  # the last two lines are everyday action words
+
+BUILT_IN_KEYWORDS = {k for keywords in CATEGORIES.values() for k in keywords}
+
+
+def word_stem(word):
+    """Very simple plural trimming so "shops" and "shop" count as one."""
+    if len(word) > 4 and word.endswith("es") and word[-3] in "sxz":
+        return word[:-2]
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def task_words(task):
+    """The meaningful words in a task, e.g. "Call my mom" -> {"mom"}."""
+    words = {word_stem(w) for w in re.findall(r"[a-z']+", task.lower())}
+    return {w for w in words if len(w) >= 3 and w not in COMMON_WORDS}
+
+
+def learn_from_move(task, category, learned):
+    """Remember where this person put a task, so similar tasks follow.
+
+    Moving "Call mom" to Personal teaches {"mom": "Personal"}. Built-in
+    keywords like "call" are not learned, so "call my client" still goes
+    to Work. Returns the words that were learned.
+    """
+    new_words = [w for w in task_words(task) if w not in BUILT_IN_KEYWORDS]
+    for w in new_words:
+        learned[w] = category
+    return new_words
 
 
 # Filler phrases people say out loud before a task. Longer phrases come
