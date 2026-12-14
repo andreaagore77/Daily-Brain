@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "last_run": "2026-12-07",
+  "last_run": "2026-12-14",
   "source_note": "Entries below come from an Instrumentl opportunity-match export supplied by the org on 2026-08-19, which supersedes the earlier web-search results. Deadlines and amounts are as listed in that export. Where a deadline had no year, it was read as 2026 (today is 2026-08-19). Eligibility fit is this system's assessment, not the funder's \u2014 confirm against each NOFO before investing writing time.",
   "correction": "The 2026-08-19 web-search run recorded HFNJ Standard Grants as closing 2026-08-28. The export shows 2026-11-19. The Aug 28 date was an unverified search snippet and is wrong.",
   "tier_1_act_now": [
@@ -122,7 +122,14 @@
       "deadline": "2027-02-23",
       "deadline_type": "pre-proposal",
       "fit": "strong_geographic",
-      "summary": "Essex County-focused health funder. General operating support is rare and disproportionately valuable for a small org \u2014 unrestricted money funds the infrastructure project grants won't."
+      "summary": "Essex County-focused health funder. General operating support is rare and disproportionately valuable for a small org \u2014 unrestricted money funds the infrastructure project grants won't.",
+      "footprint_RESOLVED_and_restrictive": "Answered 2026-12-14, and it is narrower than this record assumed. Partners For Health funds organizations serving one or more of 15 named municipalities: Bloomfield, Caldwell, Cedar Grove, Clifton, Essex Fells, Fairfield, Glen Ridge, Little Falls, Montclair, North Caldwell, Nutley, Roseland, Verona, West Caldwell, West Orange. Thirteen are in Essex County, plus Clifton and Little Falls in Passaic. NEWARK IS EXPLICITLY EXCLUDED. This is a sub-county footprint, not 'Essex County' as recorded here since August.",
+      "what_decides_it": "Eligibility turns on where services are DELIVERED, not where the org is based - so Green Brook being outside the list is not itself disqualifying. The question is whether Clear Conscience Consulting actually runs workshops or support in any of those 15 towns. If it does, it qualifies. If its Essex work is Newark-centred, it does not. Only the organization can answer that, and it decides whether this item is worth 30% or zero.",
+      "alternate_route": "Statewide organizations that support local coalitions or advocate for statewide policy change to advance health equity may also be eligible - a second door if the geographic one is shut.",
+      "rolling_option_found": "Small Grants up to $15,000 are accepted on a ROLLING basis year round; the Pre-Application form is only required for larger requests. That makes this the second no-deadline door in the pipeline alongside HFNJ's Special One-time Grants - if the geography works.",
+      "eligible_applicants": "501(c)(3) public charities, local government entities, and small organizations operating under a 501(c)(3) fiscal sponsor.",
+      "cycles": "Grants awarded in Spring and Fall.",
+      "fit_status": "CONDITIONAL - 30% if the org serves any of the 15 towns, otherwise zero."
     },
     {
       "title": "Specific Population Community Grant Competitive",
@@ -688,6 +695,12 @@
       "url": "NJ Grants Management System (NJ Grants) and healthapps.nj.gov/noticeofgrant",
       "why": "The state's central grant notice systems. NJDOH applications run through SAGE. Worth checking alongside nj.gov/opioidfunds for notices posted after November 2026.",
       "found": "2026-11-30"
+    }
+  ],
+  "pattern_notes": [
+    {
+      "date": "2026-12-14",
+      "note": "Second time an unverified geographic or scope assumption has inflated a rating for months. Empower New Jersey was carried at 20% and called the best effort-to-probability item on the list before its economic-empowerment scope was questioned; Partners For Health has sat at 30% since August as an 'Essex County' funder when its real footprint is 15 named towns excluding Newark. Both were flagged at entry as needing verification and both kept their ratings while unverified. A fit estimate resting on an unverified eligibility assumption should be marked conditional from the start, not scored as if confirmed."
     }
   ]
 }
