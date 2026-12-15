@@ -16,7 +16,12 @@
       "everything_already_established": "Eligibility confirmed by examining HFNJ's actual 2026 grantees - overwhelmingly secular community nonprofits, including Northwest Essex Community Healthcare Network at $300k for behavioral health. Scope confirmed: HFNJ funds behavioral health, workforce training, public health and prevention. Funder is active: ~$5M across three quarters of 2026. Application materials known: text, logic model, budget, plus the 501(c)(3) letter.",
       "two_things_to_remember": "1. TWO-STEP: an Initial Request for Funding Form must go in first - HFNJ releases the full application only to organizations it invites forward. Start that well before 2027-02-10. 2. Sustainability plans weigh critically in review, and indirect costs are NOT automatically funded here (unlike the federal 10% de minimis posture).",
       "funding_starts": "July 2027",
-      "status": "open"
+      "status": "open",
+      "application_started": "2026-12-15",
+      "application_folder": "grant_search/apply/applications/hfnj-standard-grants-feb-2027",
+      "blocking_step": "Initial Request for Funding Form must be requested from Kevin McManemin, Grants and Community Outreach Manager, (973) 921-1210. No open application link exists. Invitation precedes the full application, so this cannot wait until late January.",
+      "open_eligibility_question": "HFNJ's own application page reportedly limits grants to projects serving Essex and parts of Union and Morris. Org is HQ'd in Somerset but serves Essex and Union, so the test should be satisfiable - but confirm in writing before drafting.",
+      "new_flag_2026_12_15": "A 2026 HFNJ older-adults initiative required five years minimum operating history. Unknown whether that applies to Standard Grants, and unknown whether this org meets it - founding date is not in company_profile.json."
     },
     {
       "title": "Core Operating Support grants",
