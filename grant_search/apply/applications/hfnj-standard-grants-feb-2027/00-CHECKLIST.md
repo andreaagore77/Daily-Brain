@@ -25,7 +25,7 @@ released only to organizations HFNJ invites forward. Everything below waits on
 this.
 
 - [ ] Confirm Kevin McManemin's email on hfnj.org (do not use the third-party
-      address) — or just call (973) 921-1210
+      address — now corroborated twice on hfnj.org as kmcmanemin@hfnj.org) — or just call (973) 921-1210
 - [ ] First contact: ask the seven questions in `01-funder-record.md`
 - [ ] Request the Initial Request for Funding Form link
 - [ ] Submit the Initial Request for Funding Form

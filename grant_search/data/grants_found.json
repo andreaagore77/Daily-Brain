@@ -640,6 +640,20 @@
       "essex_note": "No Essex County program surfaced. The state separately allocated $10.5M over three years for housing and wraparound services for medically complex individuals in Essex, but that is state-administered. Check Essex County Health/Human Services directly.",
       "jersey_city_note": "Jersey City runs a 2026 cycle but requires applicants to be members of the Partnership for a HealthierJC - a membership step, not a bar.",
       "timing_insight": "Most county 2026 cycles have already closed (Union 2026-03-18). Cycles appear to run late winter to early spring, which means the next ones are genuinely ahead of the organization rather than behind it - unlike everything that expired in September. There is runway here."
+    },
+    {
+      "found": "2026-12-21",
+      "title": "NJLEAD - NJ Leadership, Engagement, Advancement and Development reentry grants",
+      "funder": "NJ Department of Corrections",
+      "grant_type": "state_regional",
+      "amount": "~$7M across 41 organizations in the July 2026 round (~$170k average)",
+      "deadline": "FY27 notice not yet posted. FY26 closed 2026-02-25 at 5:00pm via NJSTART. Annual cycles since 2021, so a FY27 notice is plausible late January / February 2027.",
+      "why_this_may_be_the_best_state_fit_found": "Reentry services delivered by community nonprofits, with behavioral and mental health support explicitly in scope, at an award size matched to a $300k organization. Category B covers reentry supportive services through case management and was framed in FY26 around nonprofit community-based corporations; Category D covers innovative pre-release evidence-based services with broad eligibility including faith-based and nonprofit community-based organizations. This is the intersection the organization actually works in, unlike the NJDOL programs.",
+      "the_question_that_decides_it": "Whether NJLEAD pays on cost reimbursement like every NJDOL program examined. That structure - no advance payment, reimbursement only - was the finding that made $1M NJDOL awards unworkable for a $300k organization. If NJLEAD is the same, the same objection applies at ~$170k. Unverified.",
+      "also_unverified": "Whether NJSTART vendor registration is required before applying, and how long it takes. A registration requirement discovered in February would be fatal; discovered now it is routine.",
+      "action": "Watch nj.gov/corrections grants page for the FY27 notice. If NJSTART registration is needed, start it before the notice drops.",
+      "source": "WebSearch: ROI-NJ FY2025 announcement, NJDOC FY26 Category B/C/D notices at nj.gov/corrections/pdf/Grants/2026/, July 2026 award coverage",
+      "status": "watch"
     }
   ],
   "expired_unactioned_federal_october": [
@@ -707,5 +721,18 @@
       "date": "2026-12-14",
       "note": "Second time an unverified geographic or scope assumption has inflated a rating for months. Empower New Jersey was carried at 20% and called the best effort-to-probability item on the list before its economic-empowerment scope was questioned; Partners For Health has sat at 30% since August as an 'Essex County' funder when its real footprint is 15 named towns excluding Newark. Both were flagged at entry as needing verification and both kept their ratings while unverified. A fit estimate resting on an unverified eligibility assumption should be marked conditional from the start, not scored as if confirmed."
     }
-  ]
+  ],
+  "hfnj_contact_confirmed_2026_12_21": {
+    "email": "kmcmanemin@hfnj.org",
+    "corroboration": "Now found on HFNJ's own domain twice - the Grantee Reporting page at hfnj.org/grantee-reporting/ names Kevin McManemin at that address, and a December 2022 HFNJ newsletter gives the same. Previously it was third-party only and was deliberately left as a placeholder.",
+    "caveat": "Sourced from the grantee-reporting page rather than the staff page, and the staff listing appears to have changed since. Phone (973) 921-1210 remains the lower-risk first contact.",
+    "general": "info@HFNJ.org; 60 East Willow Street, 2nd Floor, Millburn, NJ 07041"
+  },
+  "hfnj_q4_evidence_2026_12_21": {
+    "found": "2026-12-21",
+    "what": "HFNJ announced nearly $1.9M in Q4 grants on 2026-12-11 - the results of the 2026-11-19 cycle that expired unactioned.",
+    "why_it_matters": "Two things. The quarterly cycle is running on schedule, so 2027-02-10 is credible. And one award was $97,166 to Iris House to distribute 2,400 naloxone and fentanyl test strip kits, reaching more than 2,000 people - overdose prevention by a community nonprofit, which is adjacent to this organization's work and well above the $35,000 floor.",
+    "use": "That $97k figure is better evidence of a realistic ask than the published floor. It belongs in the conversation with the program officer.",
+    "source": "ROI-NJ, 2026-12-11"
+  }
 }

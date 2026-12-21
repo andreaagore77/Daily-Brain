@@ -45,14 +45,18 @@ Quarterly cycle (found 2026-11-02 at hfnj.org/applications-deadlines/):
 
 | Role | Name | Email | Phone |
 |---|---|---|---|
-| Grants and Community Outreach Manager | Kevin McManemin, M.S. | [[PLACEHOLDER — see note]] | (973) 921-1210 |
+| Grants and Community Outreach Manager | Kevin McManemin, M.S. | kmcmanemin@hfnj.org | (973) 921-1210 |
+| General | — | info@HFNJ.org | (973) 921-1210 |
 
-**Do not guess the email.** Search surfaced `kmcmanemin@hfnj.org` from a
-third-party grant directory, not from HFNJ. The foundation's own staff page uses
-a contact button rather than printing the address. Either call (973) 921-1210 —
-which several independent sources give consistently — or read the address off
-hfnj.org/who-we-are/ before sending anything. A bounced first contact is a
-wasted month on a 57-day clock.
+**Email confirmed 2026-12-21.** It now appears twice on HFNJ's own domain — the
+Grantee Reporting page (hfnj.org/grantee-reporting/) names Kevin McManemin at
+that address, and a December 2022 HFNJ newsletter gives the same. It was held as
+a placeholder until then because the only source was a third-party directory.
+
+Two caveats: it comes from the grantee-reporting page rather than the staff page,
+and the staff listing appears to have changed since. **Phone is still the better
+first contact** — it gets the catchment question answered live instead of waiting
+on a reply.
 
 ## Mailing address
 
@@ -68,7 +72,7 @@ wasted month on a 57-day clock.
 | Match / cost share | [[PLACEHOLDER]] |
 | Project period | [[PLACEHOLDER: funding starts July 2027; length unknown]] |
 | Award ceiling / floor | $35,000 and up. Requests under $25,000 go through Special One-time Grants instead, which are rolling. |
-| Expected number of awards | ~$5M distributed across three quarters of 2026 (search-sourced) |
+| Expected number of awards | ~$5M across the first three quarters of 2026, plus **nearly $1.9M announced for Q4 on 2026-12-11** — the results of the November cycle |
 | Page limit | [[PLACEHOLDER]] |
 | Format rules | [[PLACEHOLDER]] |
 | Required attachments | Narrative, logic model, budget, 501(c)(3) determination letter. [[PLACEHOLDER: confirm full list from the form]] |
@@ -93,6 +97,13 @@ whether a non-Jewish applicant can win here:
 
 - **Northwest Essex Community Healthcare Network — $300,000**, behavioral health
 - JESPY House and Family Service League — Core Operating Support, $100,000 each
+- **Iris House — $97,166** (Q4 2026), distributing 2,400 naloxone and fentanyl
+  test strip kits, reaching more than 2,000 people
+
+**That $97,166 is the most useful number in this file.** Overdose prevention
+delivered by a community nonprofit — adjacent to this organization's own work —
+at nearly three times the published $35,000 floor. Anchor the ask to awards like
+it, not to the floor.
 
 [[PLACEHOLDER: pull the full Standard Grant awardee list at the typical size for
 a first-time grantee — that number, not the $35,000 floor, is the realistic ask]]
